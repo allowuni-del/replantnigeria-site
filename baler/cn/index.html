@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>打包机 3D 线路图</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15170f);--ink:light-dark(#17190f,#f1f3e6);--mut:light-dark(#585c4b,#b3b89f);--line:light-dark(#d9dccb,#3b3f2f);--pan:light-dark(#f3f6e4,#20231a);--grn:#b9d531;--hot:#e2411b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--grn);color:#17190f;padding:14px max(16px,2.4vw);display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline}
+h1{font-size:clamp(26px,3.4vw,38px);font-weight:900;line-height:1.15}
+</style></head><body>
+<header><h1>打包机 3D 线路图</h1><p>华宏 HPM-200T，接线照厂家说明书</p><a href="../" lang="en" style="color:inherit;font-weight:700;margin-left:auto;padding:10px 0">English</a></header>
+<style>
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(16px,2.4vw);border-bottom:1px solid var(--line)}
+nav button{flex:none;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:22px;background:var(--bg)}
+nav button[aria-pressed=true]{background:#17190f;color:#fff;border-color:#17190f;font-weight:700}
+:root[data-theme=dark] nav button[aria-pressed=true]{background:var(--grn);color:#17190f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav button[aria-pressed=true]{background:var(--grn);color:#17190f}}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+#stage{position:relative;height:min(62vh,640px);min-height:380px;background:#eceee6;overflow:hidden;color:#17190f}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#tags{position:absolute;inset:0;pointer-events:none}
+#tags b{position:absolute;left:0;top:0;font-size:13px;line-height:1;font-weight:700;padding:4px 6px;border-radius:4px;background:#fffffff0;white-space:nowrap;box-shadow:0 1px 3px #0003}
+#tags b.on{background:var(--hot);color:#fff}
+.bar{position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.bar button{pointer-events:auto;min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:8px;background:#ffffffe8;font-size:15px;box-shadow:0 1px 4px #0003}
+.bar button[aria-pressed=true]{background:#17190f;color:#fff}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px}
+aside{padding:18px max(16px,2.4vw) 22px;background:var(--pan);display:grid;gap:16px;align-content:start}
+#step{display:grid;gap:8px}#step h2{font-size:23px;line-height:1.3;font-weight:900}
+.go{display:flex;gap:8px;margin-top:4px}.go button{flex:1;min-height:46px;border-radius:8px;border:1px solid var(--ink);background:none;font-weight:700}
+.go button.pri{background:var(--hot);border-color:var(--hot);color:#fff}.go button:disabled{opacity:.35;cursor:default}
+#info{border-top:2px solid var(--ink);padding-top:12px;display:grid;gap:6px}#info h3{font-size:19px}
+#info small{font-size:14px;color:var(--mut)}#info ul{margin:4px 0 0;padding:0;list-style:none;font-size:15px;max-height:190px;overflow:auto}
+#info li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;padding:3px 0;border-top:1px solid var(--line)}i.w{width:22px;height:5px;border-radius:3px;align-self:center;outline:1px solid #8886}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) 370px}#stage{height:calc(100vh - 135px);max-height:820px;min-height:520px}aside{max-height:max(520px,min(820px,calc(100vh - 135px)));overflow:auto}}
+</style>
+<nav id="les" aria-label="选回路"></nav>
+<main><div id="stage"><div id="load"><p>正在搭 3D 模型……</p></div><div id="tags"></div>
+<div class="bar"><button data-v="all">整机</button><button data-v="cab">电柜</button><button data-v="desk">按钮台</button><button data-v="valve">阀和接线盒</button><button id="xr" aria-pressed="true">透视机身</button><button id="zi" aria-label="放大">＋</button><button id="zo" aria-label="缩小">－</button></div></div>
+<aside><div id="step" aria-live="polite"></div><div id="info"></div></aside></main>
+<style>
+section{padding:clamp(28px,4vw,52px) max(16px,4vw)}section h2{font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.2;margin-bottom:16px}
+.safe{background:var(--hot);color:#fff}.safe ol{margin:0;padding-left:1.3em;columns:2 340px;column-gap:48px}.safe li{break-inside:avoid;margin-bottom:9px;max-width:60ch}
+.col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 32px}.col div{border-top:7px solid;padding-top:8px}.col b{display:block;font-size:18px}
+#sheet nav{padding:0 0 10px;border:0}#pic{overflow:auto;background:#fff;border:1px solid var(--line);max-height:80vh}#pic img{display:block;width:max(100%,980px)}
+.diff{background:var(--pan)}.diff dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px 36px}dt{font-weight:700;font-size:18px}dd{margin:2px 0 0;max-width:62ch}
+</style>
+<section class="safe"><h2>动手之前</h2><ol>
+<li>看图可以自己来，拆线、量电要持证电工在场。380V 一下就能要命。</li>
+<li>拉下上游开关，挂锁，钥匙自己拿着，再挂「有人工作，严禁合闸」。只拉 QF0 不够，它的进线端还有电。</li>
+<li>用验电笔先在有电的地方试好，再去验要拆的线。</li>
+<li>主缸停到底，油压放掉，压力表归零。断电不等于没压力。</li>
+<li>拍照、两头贴同一个线号，再拆。一次只动一根。</li>
+<li>不能把传感器、门的开关或急停短接了用。</li></ol></section>
+<section><h2>线号怎么认</h2><div class="col">
+<div style="border-color:#17181a"><b>L1 L2 L3，U V W</b>380V。L 是进线，U、V、W 去电机。</div>
+<div style="border-color:#d8241b"><b>1 到 8，110 到 128</b>220V。7 和 8 是公用的两根；11 开头管泵 1，12 开头管泵 2。</div>
+<div style="border-color:#1540d0"><b>24H、24D，500 到 522</b>阀用的 24V。24H 是正，24D 是负；5 开头每个号对一个阀。</div>
+<div style="border-color:#0aa3dc"><b>24+、COM，X 开头</b>PLC 自己发的 24V，给按钮和传感器。和上面那路分开。</div>
+<div style="border-color:#e6c800"><b>PE</b>接地，黄绿线。</div></div></section>
+<section class="diff"><h2>说明书自己对不上的地方</h2><dl>
+<div><dt>阀的 YV 编号，两张图不一样</dt><dd>开门阀在接线图上叫 YV8，在液压图上叫 YV11；接线图还有两个 YV9。所以这里按线号和作用认阀，两张图的对应是我按作用推的。</dd></div>
+<div><dt>阀有 12 路，液压图只有 11 个</dt><dd>Y010「主压差动」（516 号线）在液压图上找不到阀，可能是备用。以机器上插头数为准。</dd></div>
+<div><dt>启动和停止按钮写反了</dt><dd>文字说 SB1 是启动，图上 SB1 是停止。认线号最稳：7-110 是停止，111-116 是启动。</dd></div>
+<div><dt>这是 200T 的说明书</dt><dd>站上三台是 200S。零件多半一样，但动手前要对照现场的线号。零件位置在图上只是示意，电柜画大了。</dd></div></dl></section>
+<section><h2>厂家原图</h2><p>厂家的五张电路图没有放在网页上，在离线文件（REPLANT_打包机3D线路图_离线版.html）里。</p></section>
+<script src="data.js"></script>
+<script src="../lib/three.min.js"></script>
+<script src="../lib/OrbitControls.js"></script>
+<script src="app.js"></script></body></html>

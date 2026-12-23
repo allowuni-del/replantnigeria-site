@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Baler 3D wiring</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15170f);--ink:light-dark(#17190f,#f1f3e6);--mut:light-dark(#585c4b,#b3b89f);--line:light-dark(#d9dccb,#3b3f2f);--pan:light-dark(#f3f6e4,#20231a);--grn:#b9d531;--hot:#e2411b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--grn);color:#17190f;padding:14px max(16px,2.4vw);display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline}
+h1{font-size:clamp(26px,3.4vw,38px);font-weight:900;line-height:1.15}
+</style></head><body>
+<header><h1>Baler 3D wiring</h1><p>Huahong HPM-200T, wired as in the maker’s manual</p><a href="cn/" lang="zh" style="color:inherit;font-weight:700;margin-left:auto;padding:10px 0">中文</a></header>
+<style>
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(16px,2.4vw);border-bottom:1px solid var(--line)}
+nav button{flex:none;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:22px;background:var(--bg)}
+nav button[aria-pressed=true]{background:#17190f;color:#fff;border-color:#17190f;font-weight:700}
+:root[data-theme=dark] nav button[aria-pressed=true]{background:var(--grn);color:#17190f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav button[aria-pressed=true]{background:var(--grn);color:#17190f}}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+#stage{position:relative;height:min(62vh,640px);min-height:380px;background:#eceee6;overflow:hidden;color:#17190f}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#tags{position:absolute;inset:0;pointer-events:none}
+#tags b{position:absolute;left:0;top:0;font-size:13px;line-height:1;font-weight:700;padding:4px 6px;border-radius:4px;background:#fffffff0;white-space:nowrap;box-shadow:0 1px 3px #0003}
+#tags b.on{background:var(--hot);color:#fff}
+.bar{position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.bar button{pointer-events:auto;min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:8px;background:#ffffffe8;font-size:15px;box-shadow:0 1px 4px #0003}
+.bar button[aria-pressed=true]{background:#17190f;color:#fff}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px}
+aside{padding:18px max(16px,2.4vw) 22px;background:var(--pan);display:grid;gap:16px;align-content:start}
+#step{display:grid;gap:8px}#step h2{font-size:23px;line-height:1.3;font-weight:900}
+.go{display:flex;gap:8px;margin-top:4px}.go button{flex:1;min-height:46px;border-radius:8px;border:1px solid var(--ink);background:none;font-weight:700}
+.go button.pri{background:var(--hot);border-color:var(--hot);color:#fff}.go button:disabled{opacity:.35;cursor:default}
+#info{border-top:2px solid var(--ink);padding-top:12px;display:grid;gap:6px}#info h3{font-size:19px}
+#info small{font-size:14px;color:var(--mut)}#info ul{margin:4px 0 0;padding:0;list-style:none;font-size:15px;max-height:190px;overflow:auto}
+#info li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;padding:3px 0;border-top:1px solid var(--line)}i.w{width:22px;height:5px;border-radius:3px;align-self:center;outline:1px solid #8886}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) 370px}#stage{height:calc(100vh - 135px);max-height:820px;min-height:520px}aside{max-height:max(520px,min(820px,calc(100vh - 135px)));overflow:auto}}
+</style>
+<nav id="les" aria-label="Choose a circuit"></nav>
+<main><div id="stage"><div id="load"><p>Building the 3D model…</p></div><div id="tags"></div>
+<div class="bar"><button data-v="all">Whole machine</button><button data-v="cab">Cabinet</button><button data-v="desk">Buttons</button><button data-v="valve">Valves and box</button><button id="xr" aria-pressed="true">See through</button><button id="zi" aria-label="Zoom in">＋</button><button id="zo" aria-label="Zoom out">－</button></div></div>
+<aside><div id="step" aria-live="polite"></div><div id="info"></div></aside></main>
+<style>
+section{padding:clamp(28px,4vw,52px) max(16px,4vw)}section h2{font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.2;margin-bottom:16px}
+.safe{background:var(--hot);color:#fff}.safe ol{margin:0;padding-left:1.3em;columns:2 340px;column-gap:48px}.safe li{break-inside:avoid;margin-bottom:9px;max-width:60ch}
+.col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 32px}.col div{border-top:7px solid;padding-top:8px}.col b{display:block;font-size:18px}
+#sheet nav{padding:0 0 10px;border:0}#pic{overflow:auto;background:#fff;border:1px solid var(--line);max-height:80vh}#pic img{display:block;width:max(100%,980px)}
+.diff{background:var(--pan)}.diffx dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px 36px}dt{font-weight:700;font-size:18px}dd{margin:2px 0 0;max-width:62ch}
+</style>
+<style>.tw{overflow-x:auto}table{border-collapse:collapse;font-size:15px;min-width:820px;width:100%}th,td{border:1px solid var(--line);padding:8px 6px;text-align:center}tbody th{text-align:left;white-space:nowrap}td{color:var(--mut)}td.y{background:var(--grn);color:#17190f;font-weight:700}.gl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 28px}.gl div{display:flex;gap:12px;border-top:1px solid var(--line);padding-top:6px}.gl dt{font-size:16px;min-width:6.2em}.gl dd{margin:0}.note{margin-top:12px;max-width:75ch}</style>
+<section class="safe"><h2>Before you touch anything</h2><ol>
+<li>Anybody can look at the drawing. Only a qualified electrician may remove wires or measure live power. 380V can kill at once.</li>
+<li>Switch off the upstream breaker, lock it, keep the key with you, and hang a “Men at work, do not switch on” tag. QF0 alone is not enough: its incoming side is still live.</li>
+<li>Test your tester on something live first, then test the wire you want to remove.</li>
+<li>Bring the ram to a stop, release the oil pressure, and wait for the gauge to read zero. Power off does not mean pressure off.</li>
+<li>Take a photo and label both ends with the same number before you remove a wire. One wire at a time.</li>
+<li>Never bypass a sensor, the door switch or the emergency stop.</li></ol></section>
+<section><h2>Which valves must be ON</h2><div class="tw"><table><thead><tr><th>Movement</th><th>500</th><th>502</th><th>504</th><th>506</th><th>508</th><th>510</th><th>512</th><th>514</th><th>516</th><th>518</th><th>520</th><th>522</th></tr></thead><tbody><tr><th>Fast forward</th><td class="y">ON</td><td class="y">ON</td><td class="y">ON</td><td class="y">ON</td><td>off</td><td>off</td><td>off</td><td>off</td><td>off</td><td>off</td><td class="y">ON</td><td class="y">ON</td></tr><tr><th>Full pressure push</th><td class="y">ON</td><td class="y">ON</td><td>off</td><td class="y">ON</td><td class="y">ON</td><td>off</td><td>off</td><td>off</td><td>off</td><td>off</td><td>off</td><td>off</td></tr><tr><th>Ram back</th><td>off</td><td class="y">ON</td><td class="y">ON</td><td>off</td><td>off</td><td class="y">ON</td><td>off</td><td>off</td><td>off</td><td class="y">ON</td><td class="y">ON</td><td class="y">ON</td></tr><tr><th>Door open</th><td class="y">ON</td><td class="y">ON</td><td>off</td><td>off</td><td>off</td><td>off</td><td class="y">ON</td><td>off</td><td>off</td><td>off</td><td>off</td><td>off</td></tr><tr><th>Door close</th><td>off</td><td class="y">ON</td><td>off</td><td>off</td><td>off</td><td>off</td><td>off</td><td class="y">ON</td><td>off</td><td>off</td><td>off</td><td>off</td></tr></tbody></table></div><p class="note">Read by wire number. If a valve that says “off” is ON, or one that says ON has no power, that is where to look. Taken from the HPM-200T manual, page 19.</p></section>
+<section class="diff"><h2>How to read the wire numbers</h2><div class="col">
+<div style="border-color:#17181a"><b>L1 L2 L3, U V W</b>380V. L is the supply. U, V, W go to the motors.</div>
+<div style="border-color:#d8241b"><b>1 to 8, 110 to 128</b>220V. 7 and 8 are the two shared wires. 11x is pump 1, 12x is pump 2.</div>
+<div style="border-color:#1540d0"><b>24H, 24D, 500 to 522</b>24V for the valves. 24H is plus, 24D is minus. Each 5xx number is one valve.</div>
+<div style="border-color:#0aa3dc"><b>24+, COM, X numbers</b>24V made by the PLC, for buttons and sensors. Keep it separate from the valve 24V.</div>
+<div style="border-color:#e6c800"><b>PE</b>Earth, yellow-green.</div></div></section>
+<section class="diffx"><h2>Where the manual does not agree with itself</h2><dl>
+<div><dt>Valve YV numbers differ</dt><dd>The door open valve is YV8 on the wiring drawing but YV11 on the hydraulic drawing, and the wiring drawing has two YV9. So this page names valves by wire number and job.</dd></div>
+<div><dt>12 valve outputs, 11 valves</dt><dd>Y010 “main ram differential” (wire 516) has no valve on the hydraulic drawing. It may be a spare. Count the plugs on the machine.</dd></div>
+<div><dt>Start and stop are swapped</dt><dd>The text says SB1 is start, the drawing shows SB1 as stop. Trust the wire numbers: 7-110 is stop, 111-116 is start.</dd></div>
+<div><dt>This is the 200T manual</dt><dd>Our three balers are 200S. Most parts should be the same, but check the wire numbers on the machine first. Part positions here are only a guide, and the cabinet is drawn bigger than real.</dd></div></dl></section>
+<section><h2>Maker’s original drawings</h2><p style="max-width:70ch">The five factory drawings are not on this web page. They are inside the offline file (REPLANT_Baler_3D_Wiring_EN.html). Ask the office for it.</p></section>
+<script src="data.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="app.js"></script></body></html>
