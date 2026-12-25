@@ -30,6 +30,7 @@
   .card{border:1px solid var(--line);border-radius:12px;padding:20px}
   .card h3{margin:0 0 6px;font-size:18px}
   .card p{margin:0;color:var(--mut);font-size:15px}
+  .card p+p{margin-top:10px}
   .steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
   .steps div{border-left:4px solid var(--g);padding:4px 0 4px 16px}
   .steps div::before{counter-increment:s;content:"Step " counter(s);display:block;font-weight:700;color:var(--g);font-size:13px;text-transform:uppercase;letter-spacing:.6px}
